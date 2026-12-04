@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Student Tools</title>
+<style>
+:root{color-scheme:light;--maroon:#700000;--line:#ead9db;--soft:#f6e8ea;--ink:#2e1a1c;--muted:#8a7476}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--maroon) 0,var(--maroon) 150px,#fff 150px);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:900px;margin:auto;padding:24px 16px 50px}
+.hero{background:linear-gradient(120deg,#4a0a14,#700000,#9b1b30,#5c0f1c,#700000);background-size:300% 300%;animation:flow 14s ease infinite;color:#fff;padding:26px;border-radius:22px;border:1px solid rgba(255,255,255,.3);box-shadow:0 10px 28px rgba(60,0,10,.35)}
+.hero h1{margin:0;font-size:29px}
+.hero p{margin:6px 0 0;opacity:.85}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@media(prefers-reduced-motion:reduce){.hero{animation:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:22px}
+.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;transition:box-shadow .2s,border-color .2s,transform .2s}
+.card:hover{border-color:#a32a3f;box-shadow:0 6px 18px rgba(112,0,0,.15);transform:translateY(-2px)}
+.icon{font-size:30px}
+.name{font-size:18px;font-weight:750;margin:8px 0 4px;color:var(--maroon)}
+.desc{font-size:14px;color:var(--muted);line-height:1.4}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><h1>Student Tools</h1><p>Tap an app to open it.</p></header>
+<div class="grid" id="grid"></div>
+</main>
+<script>
+// To add an app, add one line to this list.
+// url: "folder-name/"  (the folder that holds that app's index.html)
+const apps=[
+  {icon:"📅",name:"OBI Student Schedule",desc:"Assignments, notes, calendar and progress.",url:"schedule/"}
+];
+const grid=document.getElementById("grid");
+apps.forEach(a=>{
+  const link=document.createElement("a");link.className="card";link.href=a.url;
+  const i=document.createElement("div");i.className="icon";i.textContent=a.icon;
+  const n=document.createElement("div");n.className="name";n.textContent=a.name;
+  const d=document.createElement("div");d.className="desc";d.textContent=a.desc;
+  link.append(i,n,d);grid.append(link);
+});
+</script>
+</body>
+</html>
